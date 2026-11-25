@@ -1,0 +1,12 @@
+{
+  "split": "val (6 images)",
+  "instances": 198,
+  "mAP50": 0.963,
+  "mAP50_95": 0.793,
+  "precision": 0.916,
+  "recall": 0.883,
+  "per_class_mAP50": {
+    "free": 0.947,
+    "occupied": 0.979
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scale": 0.45714285714285713,
+  "padX": 0,
+  "padY": 132,
+  "width": 1400,
+  "height": 820,
+  "expected": {
+    "free": 13,
+    "occupied": 12
+  }
+}

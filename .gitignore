@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+training/yolov8n.pt
+data/**/labels.cache
+runs_*.log
+
+# Node
+web/node_modules/
+web/dist/
+
+.DS_Store
+web/*.tsbuildinfo
