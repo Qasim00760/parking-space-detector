@@ -31,6 +31,11 @@ def main() -> None:
     work = ROOT / "runs/cv"
     results = []
     for k, test_idx in enumerate(folds):
+        done = work / f"fold{k}.json"
+        if done.exists():  # resume: keep folds that already finished
+            results.append(json.loads(done.read_text()))
+            print("skip", results[-1], flush=True)
+            continue
         fold_dir = work / f"fold{k}"
         shutil.rmtree(fold_dir, ignore_errors=True)
         for split, idx in (("train", [i for i in order if i not in set(test_idx)]), ("val", test_idx)):
@@ -47,6 +52,7 @@ def main() -> None:
         val = YOLO(str(work / f"run{k}/weights/best.pt")).val(data=str(cfg), split="val", plots=False, verbose=False)
         results.append({"fold": k, "test_images": len(test_idx), "mAP50": float(val.box.map50),
                         "mAP50_95": float(val.box.map), "precision": float(val.box.mp), "recall": float(val.box.mr)})
+        done.write_text(json.dumps(results[-1]))
         print(results[-1], flush=True)
 
     summary = {m: {"mean": round(statistics.mean(r[m] for r in results), 3),

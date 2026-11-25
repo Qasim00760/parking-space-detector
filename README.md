@@ -30,9 +30,11 @@ Trained on 24 labelled photos (705 bays) and tested on 6 held-out photos (198 ba
 | mAP 0.5, free bays | 0.947 |
 | mAP 0.5, occupied bays | 0.979 |
 
-Six test photos is a small sample, so `training/cross_validate.py` also runs
-5-fold cross-validation over all 30 photos. Results are in
-`reports/cross_validation.json`.
+Six test photos is a small sample, and the score depends on which lots end up
+in the test set. In two folds of a 5-fold cross-validation over all 30 photos
+(40 epochs each) the model scored mAP50 0.76 and 0.94, with recall 0.56 and
+0.88. So expect it to miss some bays on lots that look unlike the training
+photos. `training/cross_validate.py` runs the full check.
 
 ![Detections on three test photos: green is free, red is occupied](docs/images/detections.jpg)
 
