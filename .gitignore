@@ -8,9 +8,18 @@ training/yolov8n.pt
 data/**/labels.cache
 runs_*.log
 
-# Node
-web/node_modules/
-web/dist/
+# Environment files
+.env
+.env.*
+!.env.example
 
-.DS_Store
+# Node and build output
+node_modules/
+web/dist/
+dist/
+build/
 web/*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

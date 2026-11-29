@@ -2,13 +2,13 @@
   "name": "parking-space-detector",
   "private": true,
   "version": "1.0.0",
+  "description": "Counts free and occupied parking bays in an aerial photo with a YOLOv8 model that runs in the browser through ONNX Runtime Web.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
-    "check:model": "node scripts/check-model.mjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
